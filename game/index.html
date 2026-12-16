@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Conservatory — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>The Clockwork Conservatory</h1>
+        <p class="tagline">Six painted places. Two pictures each. Find what the clockwork changed.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-sound" class="chip" type="button" aria-pressed="true">Sound on</button>
+      <button id="btn-how" class="chip" type="button">How to play</button>
+      <button id="btn-menu" class="chip" type="button">All scenes</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- menu -->
+    <section id="screen-menu" class="screen">
+      <div class="menu-hero">
+        <div class="menu-copy">
+          <p class="eyebrow">A spot-the-difference cabinet</p>
+          <h2>Every scene exists twice.<br>Almost.</h2>
+          <p>Compare the twin pictures and click each difference — on either
+             picture. A brass ring marks what you have found, the counter
+             keeps what remains, and three hints wait in the drawer if a
+             lantern refuses to be seen.</p>
+          <div class="mode-row" role="group" aria-label="Game mode">
+            <button id="mode-relaxed" class="mode selected" type="button">
+              <strong>Unhurried</strong><span>No clock. Tea is allowed.</span>
+            </button>
+            <button id="mode-clock" class="mode" type="button">
+              <strong>Against the clock</strong><span>Beat the scene timer or the cabinet locks.</span>
+            </button>
+          </div>
+          <p id="menu-progress" class="menu-progress"></p>
+        </div>
+        <div class="menu-preview">
+          <canvas id="preview-a" width="640" height="480"></canvas>
+          <canvas id="preview-b" width="640" height="480"></canvas>
+          <div class="preview-badge">spot them</div>
+        </div>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+    </section>
+
+    <!-- play -->
+    <section id="screen-play" class="screen hidden">
+      <div id="hud">
+        <div class="hud-title">
+          <h2 id="hud-level">Scene</h2>
+          <p id="hud-place"></p>
+        </div>
+        <div class="hud-stat remaining">
+          <span class="hud-label">still to find</span>
+          <span id="hud-remaining" class="hud-big">7</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">found</span>
+          <span id="hud-found" class="hud-num">0 / 7</span>
+          <div id="hud-pips" class="pips" aria-hidden="true"></div>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label" id="hud-time-label">time</span>
+          <span id="hud-time" class="hud-num">0:00</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">score</span>
+          <span id="hud-score" class="hud-num">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">mistakes</span>
+          <span id="hud-mistakes" class="hud-num">0</span>
+        </div>
+        <div class="hud-buttons">
+          <button id="btn-hint" class="btn brass" type="button">Hint <span id="hint-count">×3</span></button>
+          <button id="btn-pause" class="btn" type="button">Pause</button>
+          <button id="btn-restart" class="btn" type="button">Restart</button>
+        </div>
+      </div>
+
+      <div id="stage">
+        <figure class="panel-frame">
+          <canvas id="panel-a" width="640" height="480" tabindex="0"
+                  aria-label="First picture. Click a difference, or use arrow keys and Enter."></canvas>
+          <figcaption>Picture one</figcaption>
+        </figure>
+        <div id="stage-divider" aria-hidden="true"><span>vs</span></div>
+        <figure class="panel-frame">
+          <canvas id="panel-b" width="640" height="480" tabindex="0"
+                  aria-label="Second picture. Click a difference, or use arrow keys and Enter."></canvas>
+          <figcaption>Picture two — the clockwork copy</figcaption>
+        </figure>
+        <div id="toast" class="hidden" role="status"></div>
+      </div>
+
+      <div id="found-log">
+        <span class="log-label">Differences found</span>
+        <ul id="found-list"><li class="log-empty">None yet — compare slowly, edge to edge.</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Click either picture · <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart ·
+      arrow keys + <kbd>Enter</kbd> mark with the reticle</span>
+    <span id="footer-note">Painted entirely in code — no two panels can drift.</span>
+  </footer>
+</div>
+
+<div id="overlay" class="hidden">
+  <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <p class="eyebrow" id="overlay-eyebrow"></p>
+    <h2 id="overlay-title"></h2>
+    <div id="overlay-stars" aria-hidden="true"></div>
+    <div id="overlay-body"></div>
+    <div id="overlay-actions"></div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
